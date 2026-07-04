@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
+  <title id="title">RAG overview: indexing and query phases</title>
+  <desc id="desc">Documents are ingested into Chroma; questions retrieve context and are answered by Groq.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <linearGradient id="ingestGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+    <linearGradient id="queryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="340" rx="12" fill="#ffffff"/>
+
+  <text x="460" y="34" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#0f172a">RAG at a glance</text>
+
+  <!-- Phase 1 -->
+  <rect x="24" y="52" width="872" height="118" rx="10" fill="url(#ingestGrad)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="44" y="76" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#047857">Phase 1 - Index (python ingest.py)</text>
+
+  <rect x="44" y="92" width="118" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="103" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">PDF / DOCX</text>
+  <text x="103" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">/ TXT</text>
+
+  <line x1="162" y1="118" x2="188" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="188" y="92" width="118" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="247" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Load &amp;</text>
+  <text x="247" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">chunk</text>
+
+  <line x1="306" y1="118" x2="332" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="332" y="92" width="140" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="402" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Gemini</text>
+  <text x="402" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">embeddings</text>
+
+  <line x1="472" y1="118" x2="498" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="498" y="92" width="130" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="563" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Chroma</text>
+  <text x="563" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">vector store</text>
+
+  <text x="660" y="121" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">persisted in</text>
+  <text x="660" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#334155">data/chroma_db/</text>
+
+  <!-- Phase 2 -->
+  <rect x="24" y="188" width="872" height="132" rx="10" fill="url(#queryGrad)" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="44" y="212" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Phase 2 - Query (python query.py)</text>
+
+  <rect x="44" y="228" width="108" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="98" y="251" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">User</text>
+  <text x="98" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">question</text>
+
+  <line x1="152" y1="254" x2="178" y2="254" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="178" y="228" width="130" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="243" y="251" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Similarity</text>
+  <text x="243" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">search (top-k)</text>
+
+  <line x1="308" y1="254" x2="334" y2="254" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="334" y="228" width="118" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="393" y="251" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Retrieved</text>
+  <text x="393" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">context</text>
+
+  <line x1="452" y1="254" x2="478" y2="254" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="478" y="228" width="118" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="537" y="251" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Prompt +</text>
+  <text x="537" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">context</text>
+
+  <line x1="596" y1="254" x2="622" y2="254" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="622" y="228" width="108" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="676" y="251" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Groq</text>
+  <text x="676" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">LLM</text>
+
+  <line x1="730" y1="254" x2="756" y2="254" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="756" y="228" width="120" height="52" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="816" y="251" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Answer +</text>
+  <text x="816" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">sources</text>
+
+  <path d="M563 144 L563 176 L243 176 L243 228" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="403" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">retrieve from indexed chunks</text>
+</svg>
