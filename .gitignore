@@ -1,0 +1,20 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+data/chroma_db/
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Packaging / tooling
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/

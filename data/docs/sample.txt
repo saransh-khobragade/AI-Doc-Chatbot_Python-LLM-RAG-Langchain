@@ -1,0 +1,15 @@
+NovaDesk Product Overview
+
+NovaDesk is a fictional cloud-based project management platform designed for small remote teams.
+It combines task boards, shared calendars, and lightweight document collaboration in one workspace.
+
+Key features include real-time task updates, automated weekly progress summaries, and integrations
+with Slack and Google Calendar. Teams can create projects, assign owners, set due dates, and
+track milestones from a single dashboard.
+
+NovaDesk was launched in 2024 and targets startups with 5 to 50 employees. The free tier supports
+up to three active projects and five team members. Paid plans add advanced reporting, custom
+workflows, and priority support.
+
+The platform runs on AWS infrastructure with data encrypted at rest and in transit. Customer
+support is available via email and live chat on weekdays.
